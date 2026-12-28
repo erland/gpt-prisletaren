@@ -14,11 +14,11 @@ class SkillMigrationContracts(unittest.TestCase):
     def setUp(self):
         self.config = yaml.safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
 
-    def test_canonical_source_remains_monolithic_during_transition(self):
-        self.assertEqual(self.config["instructions"]["canonical"], "src/canonical/instructions.md")
+    def test_canonical_source_is_modular_core(self):
+        self.assertEqual(self.config["instructions"]["canonical"], "src/canonical/core.md")
         self.assertEqual(self.config["instructions"]["mode"], "modular_skills")
         self.assertEqual(self.config["instructions"]["assembly"], "canonical/assembly.json")
-        text = (ROOT / self.config["instructions"]["canonical"]).read_text(encoding="utf-8")
+        text = (ROOT / "src/canonical/instructions.md").read_text(encoding="utf-8")
         for phrase in ("ProduktIdentity", "Verifierad", "Beräknad", "Indikativ"):
             # ProductIdentity may only appear in the domain contracts; guard behavior via canonical terms.
             if phrase != "ProduktIdentity":
@@ -47,16 +47,16 @@ class SkillMigrationContracts(unittest.TestCase):
 
     def test_lossless_modular_projection(self):
         import sys
-        sys.path.insert(0, str(ROOT / "tools/upstream_gpt_byggaren"))
+        sys.path.insert(0, str(ROOT / "scripts"))
         from lib.canonical_skill_sources import projected_instruction
         actual = projected_instruction(ROOT, self.config, self.config["skills"]["definitions"])
         self.assertEqual(actual, (ROOT / "src/canonical/instructions.md").read_text(encoding="utf-8"))
 
-    def test_five_distribution_targets_unchanged(self):
+    def test_six_distribution_targets(self):
         targets = self.config["build_system"]["targets"]
         self.assertEqual(set(targets), {
-            "project", "chat_zip", "plugin", "claude_project",
-            "claude_skills", "opencode",
+            "project", "chat", "plugin", "claude_project",
+            "claude_skills", "claude_plugin", "opencode",
         })
         self.assertFalse(self.config["runtime"]["custom_gpt"]["enabled"])
 

@@ -1,5 +1,6 @@
 project: prisletaren
-version: 0.5.0
+version: 0.6.0
 state: migration-validation
-builder_version: 1.6.19
+builder_version: 1.7.1
 release_ready: false
+workflow: github

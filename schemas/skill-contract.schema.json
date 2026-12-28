@@ -75,10 +75,24 @@
           "source": {
             "type": "string",
             "minLength": 1
+          },
+          "requires_skills": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "additionalProperties": false
       }
+    },
+    "resource_policy": {
+      "enum": [
+        "explicit",
+        "shared"
+      ]
     }
   },
   "additionalProperties": false

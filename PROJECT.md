@@ -1,3 +1,3 @@
 # Prisletaren
 
-Svensk assistent för prisjämförelser av exakta produktvarianter. Kanonisk instruktion i src/canonical/instructions.md byggs för fem runtime-mål enligt gpt-project.yaml.
+Svensk prisjämförelseassistent med evidensbaserad produktidentifiering, fraktverifiering och prisrankning. Kanonisk källa: `src/canonical/core.md` samt fyra Skills enligt `gpt-project.yaml` och `canonical/assembly.json`. Sex distributionsmål byggs med GPT Byggaren 1.7.1. Källprojektet förvaltas i GitHub.
