@@ -1,3 +1,5 @@
-# Projektstatus
+# Projektstatus 0.6.0
 
-Migrering till GPT Byggaren v1.6.19 pågår i PR #8. Modulär canonical instruktion aktiverad och fullständig CI-lint är migrationsgrind. Release eller merge sker först efter grön CI och hostacceptans.
+Migrerad till GPT Byggaren 1.7.1. Lokala bygg-, lint-, distributions- och regressionstester godkända (två avsiktligt bevarade spegelvarningar). Sex runtimepaket och projekt-ZIP byggda. Ingen release eller GitHub-merge har utförts. Hostacceptans och aktuella butikskassor är inte verifierade.
+
+Nästa steg: överför projekt-ZIP till GitHub för PR och kontrollera CI; genomför därefter hostacceptans före release.

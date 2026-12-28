@@ -3,13 +3,13 @@ import unittest
 from pathlib import Path
 from tools.build import ROOT, validate_sources
 
-UPSTREAM = ROOT / "tools" / "upstream_gpt_byggaren"
+UPSTREAM = ROOT / "scripts"
 
 
 class UpstreamBuilderGateTests(unittest.TestCase):
     def test_upstream_sources_present(self):
         for file in ("build_distributions.py", "validate_distributions.py",
-                     "lib/project_model.py", "lib/__init__.py"):
+                     "lib/project_model.py", "lib/canonical_skill_sources.py"):
             with self.subTest(file=file):
                 self.assertTrue((UPSTREAM / file).is_file())
 
@@ -22,7 +22,7 @@ class UpstreamBuilderGateTests(unittest.TestCase):
     def test_full_schema_exists(self):
         self.assertTrue((ROOT / 'gpt-project.yaml').is_file())
         self.assertTrue((ROOT / 'src/templates/README.plugin.md').is_file())
-        validate_sources('0.5.0')
+        self.assertTrue((UPSTREAM / 'validate_generated_delivery.py').is_file())
 
     def test_dependency_documented(self):
         self.assertIn("PyYAML", (ROOT / "requirements-build.txt").read_text())

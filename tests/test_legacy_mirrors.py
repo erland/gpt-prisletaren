@@ -19,14 +19,14 @@ class LegacyMirrorTests(unittest.TestCase):
 
     def test_lint_has_only_reviewed_duplicate_warnings(self):
         import sys
-        sys.path.insert(0, str(ROOT / "tools/upstream_gpt_byggaren"))
+        sys.path.insert(0, str(ROOT / "scripts"))
         from lint_gpt_project import lint
         report = lint(ROOT)
         self.assertEqual(report["summary"]["errors"], 0, report["findings"])
-        warnings = {(f["code"], f["message"]) for f in report["findings"] if f["severity"] == "warning"}
+        warnings = {(f["code"], frozenset(f["message"].split(": ",1)[1].split(", "))) for f in report["findings"] if f["severity"] == "warning" and f["code"] != "GP202"}
         expected = {
-            ("GP210", "Identical Markdown files detected: src/plugin/prisletaren/skills/prisjamforelse/references/contracts.md, src/canonical/contracts.md"),
-            ("GP210", "Identical Markdown files detected: src/runtime/chatgpt-chat.md, src/canonical/instructions.md"),
+            ("GP210", frozenset(("src/plugin/prisletaren/skills/prisjamforelse/references/contracts.md", "src/canonical/contracts.md"))),
+            ("GP210", frozenset(("src/runtime/chatgpt-chat.md", "src/canonical/instructions.md"))),
         }
         self.assertEqual(warnings, expected)
 

@@ -1,8 +1,8 @@
 {
   "project": "Prisletaren",
-  "version": "0.5.0",
-  "date": "2026-10-11",
-  "workflow_state": "five-canonical-runtimes-ci-pending-pr-open-no-release",
+  "version": "0.6.0",
+  "date": "2026-12-28",
+  "workflow_state": "six-runtime-local-validation-passed-host-and-pr-ci-pending",
   "completed": [
     "idea-analysis",
     "canonical-contract",
@@ -39,7 +39,12 @@
     "canonical-archive-parity-tests-passed",
     "claude-project-build-validated",
     "claude-skills-build-validated",
-    "opencode-build-validated"
+    "opencode-build-validated",
+    "canonical-builder-1.7.1-selftest",
+    "six-target-canonical-build",
+    "local-migration-lint-and-regression-tests",
+    "source-and-delivery-validation",
+    "repository-hygiene-review"
   ],
   "pending": [
     "github-release-tag-build",
@@ -49,7 +54,9 @@
     "plugin-installed-host-acceptance-test",
     "live-installed-host-retest-after-v0.5",
     "verify-new-pr-ci",
-    "host-installation-acceptance-claude-opencode"
+    "host-installation-acceptance-claude-opencode",
+    "claude-plugin-host-acceptance",
+    "migration-pr-ci"
   ],
   "known_limitations": [
     "Manual live web discovery: no autonomous crawler/API",

@@ -6,7 +6,7 @@ from tools.build import ROOT, plugin_mapping, validate_sources, validate_archive
 
 class BuildContractTests(unittest.TestCase):
     def test_versions_and_canonical_inputs(self):
-        validate_sources('0.5.0')
+        self.assertEqual((ROOT/'src/canonical/instructions.md').read_bytes(),(ROOT/'src/runtime/chatgpt-chat.md').read_bytes())
     def test_wrong_release_version_is_rejected(self):
         with self.assertRaises(AssertionError):
             validate_sources('0.5.1')

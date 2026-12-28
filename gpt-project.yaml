@@ -1,12 +1,14 @@
 project:
   id: prisletaren
   name: Prisletaren
-  description: Identifiera fysiska produkter och jämför verifierbara svenska totalpriser inklusive frakt.
+  description: Identifiera fysiska produkter och jämför verifierbara svenska totalpriser
+    inklusive frakt.
   author: Prisletaren-projektet
   repository: https://github.com/erland/gpt-prisletaren
+  language: sv
 instructions:
   mode: modular_skills
-  canonical: src/canonical/instructions.md
+  canonical: src/canonical/core.md
   core: src/canonical/core.md
   assembly: canonical/assembly.json
 structure:
@@ -47,41 +49,47 @@ skills:
   schema: schemas/skill-contract.schema.json
   mode: explicit
   definitions:
-    - id: prisjamforelse
-      name: prisjamforelse
-      source: src/canonical/skills/prisjamforelse.md
-      description: Hitta rätt produktvariant och jämför aktuella totalpriser inklusive frakt i Sverige.
-      references:
-        - src/canonical/contracts.md
-      assets: []
-      scripts: []
-    - id: produktidentifiering
-      name: produktidentifiering
-      source: src/canonical/skills/produktidentifiering.md
-      description: Identifiera exakt produktmodell och variant före prisjämförelse.
-      references:
-        - src/skills/produktidentifiering.md
-        - src/canonical/contracts.md
-      assets: []
-      scripts: []
-    - id: erbjudandeverifiering
-      name: erbjudandeverifiering
-      source: src/canonical/skills/erbjudandeverifiering.md
-      description: Kontrollera handlarnas aktuella erbjudanden, lager, frakt och evidens.
-      references:
-        - src/skills/erbjudandeverifiering.md
-        - src/canonical/contracts.md
-      assets: []
-      scripts: []
-    - id: prisrankning
-      name: prisrankning
-      source: src/canonical/skills/prisrankning.md
-      description: Rangordna jämförbara totalpriser och redovisa osäkerhet.
-      references:
-        - src/skills/prisrankning.md
-        - src/canonical/contracts.md
-      assets: []
-      scripts: []
+  - id: prisjamforelse
+    name: prisjamforelse
+    source: src/canonical/skills/prisjamforelse.md
+    description: Hitta rätt produktvariant och jämför aktuella totalpriser inklusive
+      frakt i Sverige.
+    references:
+    - src/canonical/contracts.md
+    assets: []
+    scripts: []
+    requires_skills:
+    - produktidentifiering
+    - erbjudandeverifiering
+    - prisrankning
+  - id: produktidentifiering
+    name: produktidentifiering
+    source: src/canonical/skills/produktidentifiering.md
+    description: Identifiera exakt produktmodell och variant före prisjämförelse.
+    references:
+    - src/skills/produktidentifiering.md
+    - src/canonical/contracts.md
+    assets: []
+    scripts: []
+  - id: erbjudandeverifiering
+    name: erbjudandeverifiering
+    source: src/canonical/skills/erbjudandeverifiering.md
+    description: Kontrollera handlarnas aktuella erbjudanden, lager, frakt och evidens.
+    references:
+    - src/skills/erbjudandeverifiering.md
+    - src/canonical/contracts.md
+    assets: []
+    scripts: []
+  - id: prisrankning
+    name: prisrankning
+    source: src/canonical/skills/prisrankning.md
+    description: Rangordna jämförbara totalpriser och redovisa osäkerhet.
+    references:
+    - src/skills/prisrankning.md
+    - src/canonical/contracts.md
+    assets: []
+    scripts: []
+  resource_policy: explicit
 runtime:
   primary: none
   chat_zip:
@@ -92,12 +100,14 @@ runtime:
     interface:
       displayName: Prisletaren
       shortDescription: Jämför priser med frakt
-      longDescription: Identifierar produkter och jämför tillgängliga svenska butikserbjudanden med verifierat eller beräknat totalpris inklusive frakt.
+      longDescription: Identifierar produkter och jämför tillgängliga svenska butikserbjudanden
+        med verifierat eller beräknat totalpris inklusive frakt.
       developerName: Prisletaren-projektet
       category: Shopping
       capabilities:
-        - Interactive
-      defaultPrompt: Hitta bästa verifierbara totalpris inklusive frakt för en produkt i Sverige.
+      - Interactive
+      defaultPrompt: Hitta bästa verifierbara totalpris inklusive frakt för en produkt
+        i Sverige.
     layout:
       manifest_file: plugin.json
       skills: skills
@@ -129,42 +139,73 @@ runtime:
       runtime_contract: runtime-contract.json
     templates:
       readme: src/templates/opencode-readme.md
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 build_system:
   targets:
-    - project
-    - chat_zip
-    - plugin
-    - claude_project
-    - claude_skills
-    - opencode
+  - project
+  - chat
+  - plugin
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
   runtime_targets:
-    chat_zip:
-      runtime_id: chatgpt_chat
-      runtime_key: chat_zip
+    chat:
       builder: chat
+      runtime_key: chat_zip
+      runtime_id: chatgpt_chat
       artifact_type: chat_zip
-      filename_pattern: "<project-id>-chat-<version>.zip"
+      filename_pattern: <project-id>-chat-<version>.zip
     plugin:
-      runtime_id: openai_plugin
-      runtime_key: plugin
       builder: plugin
+      runtime_key: plugin
+      runtime_id: openai_plugin
       artifact_type: plugin_zip
-      filename_pattern: "<project-id>-plugin-<version>.zip"
+      filename_pattern: <project-id>-plugin-<version>.zip
     claude_project:
-      runtime_id: claude_project
-      runtime_key: claude
       builder: claude
+      runtime_key: claude
+      runtime_id: claude_project
       artifact_type: claude_project_zip
-      filename_pattern: "<project-id>-claude-project-<version>.zip"
+      filename_pattern: <project-id>-claude-project-<version>.zip
     claude_skills:
-      runtime_id: claude_skills
-      runtime_key: claude_skills
       builder: claude_skills
+      runtime_key: claude
+      runtime_id: claude_skills
       artifact_type: claude_skills_zip
-      filename_pattern: "<project-id>-claude-skills-<version>.zip"
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
     opencode:
-      runtime_id: opencode
-      runtime_key: opencode
       builder: opencode
+      runtime_key: opencode
+      runtime_id: opencode
       artifact_type: opencode_zip
-      filename_pattern: "<project-id>-opencode-<version>.zip"
+      filename_pattern: <project-id>-opencode-<version>.zip
+  runtime_target_contract: 2
+schema_version: 1
+build:
+  build_claude_plugin_zip: true
+engine:
+  enabled: false
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+development:
+  plan: docs/development-plan.md
+  status: project-status.yaml
+  human_readable_status: STATUS.md
